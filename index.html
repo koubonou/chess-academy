@@ -269,14 +269,14 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 const LV={pawn:'Pawn',knight:'Knight',queen:'Queen'};
 const PZ=[
 {lv:'pawn',t:'Back-rank mate',g:'The black king is trapped behind his own pawns. Find checkmate in one move.',fen:'6k1/5ppp/8/8/8/8/5PPP/R5K1',L:[['a1a8']],x:'Ra8 is checkmate. The pawns on f7, g7 and h7 box in their own king. Always give your king an escape square!'},
-{lv:'pawn',t:'King and queen mate',g:'Your king and queen work together. Checkmate in one.',fen:'7k/8/6K1/8/8/8/1Q6/8',L:[['b2b8'],['b2g7']],x:'Qb8 and Qg7 both mate. The king covers g7 and h7, and the queen does the rest.'},
+{lv:'pawn',t:'King and queen mate',g:'Your king and queen work together. Checkmate in one.',fen:'7k/8/6K1/8/8/8/8/1Q6',L:[['b1b8']],x:'Qb8 is mate. Your king covers g7 and h7, and the queen covers the whole back rank.'},
 {lv:'pawn',t:"Scholar's mate",g:'Black made a big mistake. Find checkmate in one.',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR',L:[['h5f7']],x:'Qxf7 is mate, protected by the bishop on c4. The f7 pawn is the weakest square at the start, so learn to defend it too.'},
 {lv:'pawn',t:'Pawn fork',g:'A little pawn can attack two big pieces at once. Win a rook.',fen:'6k1/5ppp/2r1r3/8/3P4/8/5PPP/6K1',L:[['d4d5']],x:'d5 attacks both rooks. Black can only save one, and a pawn for a rook is a great trade.'},
 {lv:'knight',t:'Knight fork',g:'Attack the king and the rook at the same time.',fen:'r3k3/8/8/1N6/8/8/8/6K1',L:[['b5c7']],x:'Nc7+ is a fork: check the king, and next move take the rook on a8.'},
 {lv:'knight',t:'Skewer',g:'Check the king so that the queen behind it is lost.',fen:'8/8/8/3k3q/8/8/8/R5K1',L:[['a1a5']],x:'Ra5+ is a skewer. The king must step off the rank, and then Rxh5 wins the queen.'},
 {lv:'knight',t:'Discovered check',g:'Move one piece to uncover a check from another. Win the queen.',fen:'7k/5p1p/2q5/8/3N4/8/1B6/4K3',L:[['d4c6']],x:'Nxc6 takes the queen and the bishop on b2 gives check at the same time. Black has no time to take back.'},
 {lv:'knight',t:'Smothered mate',g:"The king is smothered by his own pieces. Mate in one.",fen:'6rk/6pp/8/6N1/8/8/8/6K1',L:[['g5f7']],x:'Nf7 is mate. Only a knight can check over the wall of pieces.'},
-{lv:'queen',t:'Arabian mate',g:'Rook and knight team up. Mate in one.',fen:'r6k/pp6/5N2/8/8/8/8/6KR',L:[['h1h7']],x:'Rh7 is mate: the knight protects the rook and covers g8, the rook covers g7.'},
+{lv:'queen',t:'Arabian mate',g:'Rook and knight team up. Mate in one.',fen:'r6k/pp1R4/5N2/8/8/8/8/6K1',L:[['d7h7']],x:'Rh7 is mate: the knight protects the rook and covers g8, the rook covers g7.'},
 {lv:'queen',t:'Back rank, mate in two',g:'Remove the only defender of the back rank. Mate in two.',fen:'3r2k1/5ppp/8/1Q6/7q/8/5PPP/4R1K1',L:[['e1e8','d8e8','b5e8'],['b5e8','d8e8','e1e8']],x:'Give up a piece with check on e8; after Rxe8 the other piece takes back with mate. The rook on d8 cannot guard twice.'},
 {lv:'queen',t:"Philidor's legacy",g:'Sacrifice the queen, then mate with the knight. Mate in two.',fen:'5r1k/6pp/7N/3Q4/8/8/6PP/6K1',L:[['d5g8','f8g8','h6f7']],x:'Qg8+! The king cannot take because of the knight, so Rxg8 is forced, and Nf7 is smothered mate.'}
 ];
