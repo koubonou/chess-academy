@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home Chess Academy</title>
+<title>Chess Quest Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a coach's training binder for three brothers — warm, encouraging, organised.
-   IDEA: a club training room: the board on the table, the week's plan pinned beside it.
-   PICTURE: a live wooden puzzle board you solve by tapping.
-   COLOUR and TYPE: walnut band, maple/walnut board, one sharp blue for actions; Archivo + Inter.
-   LAYOUT: header with player chips, board + coach panel, then plan, curriculum, milestones, parent guide. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110d);--ink:light-dark(#1d1712,#f3ebe2);--mute:light-dark(#6b5d50,#b9a998);--line:light-dark(#e6ddd3,#3a2e24);--panel:light-dark(#f7f2ec,#211913);--wal:#3b2416;--acc:light-dark(#1f5fd1,#7aa7ff);--ok:light-dark(#1d7a46,#5fd38f);--bad:light-dark(#b3261e,#ff8a80);--lt:#f0d9b5;--dk:#b58863}
+/* VOICE: a video-game world for three brothers — bright, bold, rewarding.
+   IDEA: an adventure map where every puzzle earns XP and badges, like a level in a game.
+   PICTURE: an illustrated chess-castle kingdom with a knight mascot, then the live puzzle board.
+   COLOUR and TYPE: sky blue, grass green, sunny yellow, coral buttons; Fredoka + Nunito.
+   LAYOUT: hero scene with player cards, board + coach, today's quest, badges, course, guide. */
+:root{color-scheme:light dark;--bg:light-dark(#f6fbff,#0e1830);--ink:light-dark(#16204a,#eef3ff);--mute:light-dark(#55608a,#a9b6dc);--line:light-dark(#d9e6f7,#26355c);--panel:light-dark(#ffffff,#16244a);--wal:#3d3a8c;--acc:light-dark(#ff5a3c,#ff7a5c);--sky:#5ec2ff;--grass:#4cc35a;--sun:#ffcc33;--ok:light-dark(#1d7a46,#5fd38f);--bad:light-dark(#b3261e,#ff8a80);--lt:#f0d9b5;--dk:#b58863}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:19px;line-height:1.25}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,select,input{font:inherit;font-size:16px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:800;box-shadow:0 3px 0 var(--line);transition:transform .1s}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 0 #b8331c}
 .btn:focus-visible,select:focus-visible,input:focus-visible,.sq:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .muted{color:var(--mute)}.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -30,59 +30,96 @@ button,select,input{font:inherit;font-size:16px}
 <body>
 
 <style>
-header{background:var(--wal);color:#f6ead9}
-header .wrap{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-header p{margin:8px 0 0;max-width:60ch;color:#e2cdb4}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #6e4b33;background:transparent;color:#f6ead9;cursor:pointer;font-weight:600}
-.chip[aria-pressed=true]{background:#f0d9b5;color:#3b2416;border-color:#f0d9b5}
-.prof{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
-.prof input,.prof select{min-height:44px;border-radius:10px;border:1px solid #6e4b33;background:#2a190f;color:#f6ead9;padding:0 12px}
-.prof label{font-size:14px;color:#e2cdb4;display:flex;gap:8px;align-items:center}
-.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;font-size:14px;color:#e2cdb4}
-.stats b{display:block;font:800 26px/1 Archivo,sans-serif;color:#fff}
+header{background:linear-gradient(180deg,#5ec2ff 0%,#a8e2ff 70%,#c9f0ff 100%);color:#12205a;padding-bottom:0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:end}
+header h1{font-size:clamp(36px,5.6vw,58px);color:#12205a;text-shadow:0 3px 0 #fff}
+header h1 span{display:block;font-size:.42em;color:#c2410c;text-shadow:none;margin-bottom:6px;font-weight:600}
+header p{margin:10px 0 18px;max-width:52ch;font-size:17px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pc{min-height:44px;border-radius:18px;border:3px solid #fff;background:rgba(255,255,255,.75);color:#12205a;cursor:pointer;padding:10px 12px;text-align:left;box-shadow:0 4px 0 rgba(18,32,90,.25);font-family:inherit}
+.pc[aria-pressed=true]{background:#ffcc33;border-color:#12205a}
+.pc b{display:block;font:600 18px/1.1 Fredoka,sans-serif}.pc small{display:block;font-size:13px;font-weight:700;margin:2px 0 6px}
+.xp{height:9px;border-radius:9px;background:rgba(18,32,90,.15);overflow:hidden}.xp i{display:block;height:100%;background:#4cc35a}
+.prof{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.prof input,.prof select{min-height:44px;border-radius:12px;border:2px solid #12205a;background:#fff;color:#12205a;padding:0 12px;font-weight:700}
+.prof label{font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 clamp(20px,3vw,36px)}
+.stats span{background:#12205a;color:#fff;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:700}
+.stats b{display:block;font:600 24px/1 Fredoka,sans-serif;color:#ffcc33}
+.scene{width:100%;height:auto;display:block;margin-top:auto}
+.scene .bob{animation:bob 3s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.pc{padding:8px}.pc b{font-size:16px}.pc small{font-size:12px}.scene{max-width:460px;margin:0 auto}}
 </style>
 <header class="band">
-  <div class="wrap">
+  <div class="wrap hero">
     <div>
-      <h1>Home Chess Academy</h1>
-      <p>A 12-week training plan for each of the boys: daily puzzles, lessons, games and reviews. Pick who is training, then start with today's puzzle.</p>
+      <h1><span>Welcome to the kingdom of</span>Chess Quest Academy</h1>
+      <p>Solve puzzles, earn XP, unlock badges and climb from Rookie to Grandmaster. Pick your hero to start today's quest!</p>
+      <div class="cards" id="chips" role="group" aria-label="Who is training"></div>
+      <div class="prof">
+        <label>Name <input id="pname" maxlength="20" aria-label="Player name"></label>
+        <label>Level <select id="plvl"><option value="pawn">Pawn: foundations</option><option value="knight">Knight: club player</option><option value="queen">Queen: tournament</option></select></label>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Who is training"></div>
-  </div>
-  <div class="wrap">
-    <div class="prof">
-      <label>Name <input id="pname" maxlength="20" aria-label="Player name"></label>
-      <label>Level <select id="plvl"><option value="pawn">Pawn: foundations</option><option value="knight">Knight: club player</option><option value="queen">Queen: tournament</option></select></label>
-    </div>
-    <div class="stats" id="stats"></div>
+    <svg class="scene" viewBox="0 0 560 380" role="img" aria-label="A cartoon chess castle on green hills with a smiling knight mascot">
+      <g fill="#fff3b0"><circle cx="470" cy="70" r="40" fill="#ffcc33"/></g>
+      <g fill="#fff" opacity=".95"><ellipse cx="110" cy="60" rx="46" ry="18"/><ellipse cx="140" cy="48" rx="30" ry="18"/><ellipse cx="330" cy="40" rx="38" ry="14"/><ellipse cx="355" cy="31" rx="22" ry="13"/></g>
+      <path d="M0 260 C90 200 190 215 280 245 S470 205 560 235 V380 H0Z" fill="#3aa94a"/>
+      <path d="M0 300 C120 265 230 280 330 300 S480 280 560 295 V380 H0Z" fill="#4cc35a"/>
+      <g transform="translate(200 120)">
+        <rect x="20" y="70" width="180" height="110" fill="#e9ecf7" stroke="#12205a" stroke-width="4"/>
+        <g fill="#e9ecf7" stroke="#12205a" stroke-width="4"><rect x="0" y="30" width="54" height="150"/><rect x="166" y="30" width="54" height="150"/><rect x="78" y="10" width="64" height="170"/></g>
+        <g fill="#e9ecf7" stroke="#12205a" stroke-width="4"><rect x="-4" y="14" width="14" height="18"/><rect x="20" y="14" width="14" height="18"/><rect x="44" y="14" width="14" height="18"/><rect x="162" y="14" width="14" height="18"/><rect x="186" y="14" width="14" height="18"/><rect x="210" y="14" width="14" height="18"/><rect x="74" y="-6" width="16" height="18"/><rect x="102" y="-6" width="16" height="18"/><rect x="130" y="-6" width="16" height="18"/></g>
+        <path d="M86 180 V140 a24 24 0 0 1 48 0 V180Z" fill="#7a4a2a" stroke="#12205a" stroke-width="4"/>
+        <g fill="#12205a"><rect x="18" y="70" width="18" height="24" rx="9"/><rect x="184" y="70" width="18" height="24" rx="9"/><rect x="100" y="56" width="20" height="28" rx="10"/></g>
+        <g stroke="#12205a" stroke-width="3"><line x1="27" y1="14" x2="27" y2="-26"/><line x1="193" y1="14" x2="193" y2="-26"/><line x1="110" y1="-6" x2="110" y2="-50"/></g>
+        <path d="M27 -26 l26 8 -26 8Z" fill="#ff5a3c"/><path d="M193 -26 l26 8 -26 8Z" fill="#ffcc33"/><path d="M110 -50 l30 10 -30 10Z" fill="#4c8dff"/>
+      </g>
+      <g class="bob"><g transform="translate(40 172) scale(1.35)">
+        <ellipse cx="50" cy="128" rx="44" ry="7" fill="#12205a" opacity=".2"/>
+        <rect x="12" y="104" width="76" height="20" rx="8" fill="#fff" stroke="#12205a" stroke-width="4"/>
+        <path d="M24 104 C24 88 32 78 38 70 C32 72 22 74 16 70 C8 64 10 54 16 46 L30 26 C34 16 44 8 56 8 L60 0 L66 10 C80 16 86 34 82 54 C78 74 76 90 78 104Z" fill="#fff" stroke="#12205a" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="52" cy="28" r="5" fill="#12205a"/><circle cx="54" cy="26" r="1.6" fill="#fff"/>
+        <path d="M22 58 q6 5 12 1" stroke="#12205a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M38 70 C50 76 66 76 80 68 L82 80 C68 86 50 86 36 80Z" fill="#ff5a3c" stroke="#12205a" stroke-width="3"/>
+        <path d="M66 80 l6 22 10 -4 -6 -20Z" fill="#ff5a3c" stroke="#12205a" stroke-width="3"/>
+      </g></g>
+      <g fill="#fff" stroke="#12205a" stroke-width="3">
+        <g transform="translate(470 270)"><circle cx="14" cy="8" r="9"/><path d="M4 40 L8 18 H20 L24 40Z"/><rect x="0" y="38" width="28" height="8" rx="3"/></g>
+        <g transform="translate(512 282) scale(.8)"><circle cx="14" cy="8" r="9"/><path d="M4 40 L8 18 H20 L24 40Z"/><rect x="0" y="38" width="28" height="8" rx="3"/></g>
+      </g>
+      <g fill="#ffcc33"><path d="M180 110 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/><path d="M448 170 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/></g>
+    </svg>
   </div>
 </header>
 
 <style>
 .train{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:520px;border:10px solid var(--wal);border-radius:12px;box-shadow:0 14px 30px -12px rgba(40,20,5,.45);overflow:hidden}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:520px;border:10px solid var(--wal);border-radius:18px;box-shadow:0 8px 0 #24216b,0 18px 30px -12px rgba(20,20,80,.45);overflow:hidden}
 .sq{position:relative;aspect-ratio:1;min-height:0;overflow:hidden;border:0;padding:0;margin:0;display:grid;place-items:center;font-size:clamp(28px,7.4vw,52px);line-height:1;cursor:pointer;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",sans-serif}
 .sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
 .sq.sel{box-shadow:inset 0 0 0 4px var(--acc)}.sq.hint{box-shadow:inset 0 0 0 4px #e8a400}.sq.last{background-image:linear-gradient(rgba(255,214,0,.38),rgba(255,214,0,.38))}
 .sq.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .pw{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 2px #000}.pb{color:#1a120b;text-shadow:0 1px 0 rgba(255,255,255,.25)}
 .co{position:absolute;font:600 11px Inter,sans-serif;opacity:.7;color:#3b2416}.co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
-.coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.coach{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:20px;position:relative}
+.boardwrap{position:relative}.cf{position:absolute;top:-10px;width:10px;height:14px;border-radius:2px;animation:fall 1.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 .tag{font-size:13px;font-weight:600;color:var(--acc)}
 .msg{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);min-height:52px}
 .msg.ok{border-color:var(--ok);color:var(--ok)}.msg.bad{border-color:var(--bad);color:var(--bad)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .plist{margin-top:18px;display:grid;gap:6px}
-.pitem{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.pitem{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);font-weight:700;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 .pitem[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .pitem small{color:var(--mute);white-space:nowrap}.pitem .s{color:var(--ok);font-weight:600}
 @media(max-width:760px){.train{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}}
 </style>
 <section class="band" id="puzzles">
   <div class="wrap train">
-    <div>
+    <div class="boardwrap" id="bwrap">
       <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
       <p class="muted" style="font-size:14px;margin:10px 0 0">White to move in every puzzle. Tap a piece, then tap where it should go.</p>
     </div>
@@ -106,11 +143,11 @@ header p{margin:8px 0 0;max-width:60ch;color:#e2cdb4}
 </section>
 
 <style>
-.alt{background:var(--panel);border-block:1px solid var(--line)}
+.alt{background:light-dark(#e6f4ff,#13213f);border-block:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .task input{width:24px;height:24px;accent-color:var(--acc)}
-.task .min{font:800 18px Archivo,sans-serif;white-space:nowrap}
+.task .min{font:700 18px Fredoka,sans-serif;white-space:nowrap}
 .task span small{display:block;color:var(--mute);font-size:14px}
 .wk li{padding:8px 0;border-bottom:1px solid var(--line)}.wk{list-style:none;padding:0;margin:0}
 .wk b{display:inline-block;min-width:92px}
@@ -137,11 +174,29 @@ header p{margin:8px 0 0;max-width:60ch;color:#e2cdb4}
 </section>
 
 <style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;text-align:center;font-weight:700;font-size:14px}
+.bdg svg{width:56px;height:56px;display:block;margin:0 auto 8px}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.bdg small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.ranks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ranks span{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;border:2px solid var(--line)}
+.ranks span.on{background:#ffcc33;border-color:#ffcc33;color:#12205a}
+</style>
+<section class="band" id="badges">
+  <div class="wrap">
+    <h2 id="bt">Trophy room</h2>
+    <div class="ranks" id="ranks"></div>
+    <div class="badges" id="blist"></div>
+  </div>
+</section>
+
+<style>
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 18px;max-width:520px}.bar i{display:block;height:100%;background:var(--acc)}
 .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.week{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.week{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
 .week.done{border-color:var(--ok)}
 .week .n{font-size:13px;font-weight:600;color:var(--mute)}
 .week p{margin:0;font-size:15px}
@@ -160,7 +215,7 @@ header p{margin:8px 0 0;max-width:60ch;color:#e2cdb4}
 
 <style>
 .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ms div{border-top:4px solid var(--wal);padding-top:12px}
+.ms div{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:16px}
 .ms ul{padding-left:18px;margin:8px 0 0}.ms li{margin:4px 0}
 @media(max-width:760px){.ms{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -207,7 +262,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     </div>
   </div>
 </section>
-<footer>Progress is saved in this browser on this device only. Each boy can train on the same device by tapping his name.</footer>
+<footer>XP: 10 per puzzle, 5 per daily task, 50 per course week. Progress is saved in this browser on this device only. Each boy can train on the same device by tapping his name.</footer>
 
 <script>
 {
@@ -247,14 +302,33 @@ const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const today=()=>ds(new Date());
 const $=id=>document.getElementById(id);
 
+const RANKS=[[0,'Rookie'],[100,'Squire'],[250,'Knight'],[500,'Captain'],[800,'Champion'],[1200,'Grandmaster']];
+const prog=i=>{const p=S.pr[i]||(S.pr[i]={});p.w=p.w||{};p.s=p.s||{};p.d=p.d||{};return p};
+function info(i){const pr=prog(i),solved=Object.keys(pr.s).length,weeks=Object.keys(pr.w).length;
+  let tasks=0;for(const k in pr.d)for(const t in pr.d[k])if(pr.d[k][t])tasks++;
+  let streak=0;const d=new Date();if(!dayDone(pr,ds(d)))d.setDate(d.getDate()-1);while(dayDone(pr,ds(d))){streak++;d.setDate(d.getDate()-1)}
+  const xp=solved*10+tasks*5+weeks*50;let r=0;while(r+1<RANKS.length&&xp>=RANKS[r+1][0])r++;
+  const nx=RANKS[r+1],pct=nx?Math.round((xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100;
+  return{solved,weeks,tasks,streak,xp,r,rank:RANKS[r][1],next:nx,pct}}
+const IC={star:'<path d="M28 6l6.5 13.5L49 21l-10.5 10 2.5 15-13-7-13 7 2.5-15L7 21l14.5-1.5z" fill="#ffcc33" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/>',
+flame:'<path d="M28 6c4 10 14 14 14 28a14 14 0 0 1-28 0c0-8 5-11 7-17 3 5 6 5 7 1-1-5-1-8 0-12z" fill="#ff5a3c" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/>',
+crown:'<path d="M8 40l-2-24 12 10 10-16 10 16 12-10-2 24z" fill="#ffcc33" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="40" width="40" height="8" rx="3" fill="#ffcc33" stroke="#12205a" stroke-width="3"/>',
+trophy:'<path d="M18 8h20v14a10 10 0 0 1-20 0z" fill="#ffcc33" stroke="#12205a" stroke-width="3"/><path d="M18 12h-8c0 8 4 12 9 12M38 12h8c0 8-4 12-9 12" fill="none" stroke="#12205a" stroke-width="3"/><path d="M24 32h8v8h6v8H18v-8h6z" fill="#ffcc33" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/>',
+shield:'<path d="M28 6l18 6v14c0 12-8 20-18 24C18 46 10 38 10 26V12z" fill="#4c8dff" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/><path d="M20 28l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+bolt:'<path d="M32 4L12 32h14l-4 20 22-30H30z" fill="#4cc35a" stroke="#12205a" stroke-width="3" stroke-linejoin="round"/>'};
+const BADGES=[['star','First victory','Solve 1 puzzle',x=>x.solved>=1],['bolt','Puzzle power','Solve 5 puzzles',x=>x.solved>=5],['trophy','Puzzle master','Solve every puzzle',x=>x.solved>=PZ.length],
+['flame','On fire','3-day streak',x=>x.streak>=3],['flame','Unstoppable','7-day streak',x=>x.streak>=7],['shield','Week one','Finish a course week',x=>x.weeks>=1],
+['shield','Halfway hero','Finish 6 weeks',x=>x.weeks>=6],['crown','Level boss','Finish all 12 weeks',x=>x.weeks>=12],['crown','Grandmaster','Reach 1,200 XP',x=>x.xp>=1200]];
 function renderHeader(){
-  $('chips').innerHTML=S.players.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===S.a}">${esc(p.n)}</button>`).join('');
+  $('chips').innerHTML=S.players.map((p,i)=>{const x=info(i);return `<button class="pc" data-i="${i}" aria-pressed="${i===S.a}"><b>${esc(p.n)}</b><small>${x.rank} · ${x.xp} XP</small><span class="xp"><i style="width:${x.pct}%"></i></span></button>`}).join('');
   if(document.activeElement!==$('pname'))$('pname').value=P().n;$('plvl').value=P().l;
-  const pr=PR(),solved=Object.keys(pr.s).length,weeks=Object.keys(pr.w).length;
-  let streak=0;const d=new Date();if(!dayDone(pr,ds(d)))d.setDate(d.getDate()-1);
-  while(dayDone(pr,ds(d))){streak++;d.setDate(d.getDate()-1)}
-  $('stats').innerHTML=`<span><b>${streak}</b>day streak</span><span><b>${solved}/${PZ.length}</b>puzzles solved</span><span><b>${weeks}/12</b>weeks complete</span>`;
+  const x=info(S.a);
+  $('stats').innerHTML=`<span><b>${x.xp}</b>XP</span><span><b>${x.streak}</b>day streak</span><span><b>${x.solved}/${PZ.length}</b>puzzles</span><span><b>${x.weeks}/12</b>weeks</span><span><b>${x.next?x.next[0]-x.xp:0}</b>${x.next?'XP to '+x.next[1]:'Top rank!'}</span>`;
+  $('bt').textContent=P().n+"'s trophy room";
+  $('ranks').innerHTML=RANKS.map((r,i)=>`<span class="${i<=x.r?'on':''}">${r[1]} · ${r[0]} XP</span>`).join('');
+  $('blist').innerHTML=BADGES.map(b=>`<div class="bdg${b[3](x)?'':' off'}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[b[0]]}</svg>${b[1]}<small>${b[2]}</small></div>`).join('');
 }
+function confetti(){const w=$('bwrap'),c=['#ff5a3c','#ffcc33','#4cc35a','#4c8dff','#b06bff'];for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=c[i%5];e.style.animationDelay=Math.random()*.4+'s';w.appendChild(e);setTimeout(()=>e.remove(),2000)}}
 function dayDone(pr,k){const t=pr.d[k];return t&&Object.values(t).some(Boolean)}
 
 /* ---------- puzzles ---------- */
@@ -282,7 +356,7 @@ function tap(sq){if(done)return;const[r,c]=rc(sq),pc=bd[r][c];
     draw();msg('Good move! Now watch black reply…');
     timer=setTimeout(()=>{const rep=cand[0][ply];apply(rep);ply++;draw();msg('Black played '+rep.slice(0,2)+'→'+rep.slice(2)+'. Finish it!')},650);return}
   if(pc&&pc===pc.toUpperCase()){sel=sel===sq?null:sq;draw()}}
-function win(){done=true;draw();const pr=PR();pr.s[cur]=1;save();msg('Solved! '+PZ[cur].x,'ok');renderHeader();drawList()}
+function win(){done=true;draw();const pr=PR();pr.s[cur]=1;save();msg('Solved! +10 XP. '+PZ[cur].x,'ok');confetti();renderHeader();drawList()}
 function drawList(){const pr=PR();$('plist').innerHTML=list().map(i=>`<button class="pitem" data-p="${i}" aria-current="${i===cur}"><span>${esc(PZ[i].t)}</span>${pr.s[i]?'<small class="s">Solved</small>':`<small>${LV[PZ[i].lv]}</small>`}</button>`).join('')}
 function nextIdx(){const l=list();if(!l.length)return 0;const pr=PR();const un=l.filter(i=>!pr.s[i]);const pool=un.length?un:l;const after=pool.find(i=>i>cur);return after!==undefined?after:pool[0]}
 
