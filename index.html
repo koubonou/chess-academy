@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Chess Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's training binder for three brothers — warm, encouraging, organised.
+   IDEA: a club training room: the board on the table, the week's plan pinned beside it.
+   PICTURE: a live wooden puzzle board you solve by tapping.
+   COLOUR and TYPE: walnut band, maple/walnut board, one sharp blue for actions; Archivo + Inter.
+   LAYOUT: header with player chips, board + coach panel, then plan, curriculum, milestones, parent guide. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110d);--ink:light-dark(#1d1712,#f3ebe2);--mute:light-dark(#6b5d50,#b9a998);--line:light-dark(#e6ddd3,#3a2e24);--panel:light-dark(#f7f2ec,#211913);--wal:#3b2416;--acc:light-dark(#1f5fd1,#7aa7ff);--ok:light-dark(#1d7a46,#5fd38f);--bad:light-dark(#b3261e,#ff8a80);--lt:#f0d9b5;--dk:#b58863}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:19px;line-height:1.25}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.sq:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.muted{color:var(--mute)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wal);color:#f6ead9}
+header .wrap{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:8px 0 0;max-width:60ch;color:#e2cdb4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #6e4b33;background:transparent;color:#f6ead9;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:#f0d9b5;color:#3b2416;border-color:#f0d9b5}
+.prof{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.prof input,.prof select{min-height:44px;border-radius:10px;border:1px solid #6e4b33;background:#2a190f;color:#f6ead9;padding:0 12px}
+.prof label{font-size:14px;color:#e2cdb4;display:flex;gap:8px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;font-size:14px;color:#e2cdb4}
+.stats b{display:block;font:800 26px/1 Archivo,sans-serif;color:#fff}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Home Chess Academy</h1>
+      <p>A 12-week training plan for each of the boys: daily puzzles, lessons, games and reviews. Pick who is training, then start with today's puzzle.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Who is training"></div>
+  </div>
+  <div class="wrap">
+    <div class="prof">
+      <label>Name <input id="pname" maxlength="20" aria-label="Player name"></label>
+      <label>Level <select id="plvl"><option value="pawn">Pawn: foundations</option><option value="knight">Knight: club player</option><option value="queen">Queen: tournament</option></select></label>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<style>
+.train{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:520px;border:10px solid var(--wal);border-radius:12px;box-shadow:0 14px 30px -12px rgba(40,20,5,.45);overflow:hidden}
+.sq{position:relative;border:0;padding:0;margin:0;display:grid;place-items:center;font-size:clamp(28px,7.4vw,52px);line-height:1;cursor:pointer;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",sans-serif}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq.sel{box-shadow:inset 0 0 0 4px var(--acc)}.sq.hint{box-shadow:inset 0 0 0 4px #e8a400}.sq.last{background-image:linear-gradient(rgba(255,214,0,.38),rgba(255,214,0,.38))}
+.sq.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pw{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 2px #000}.pb{color:#1a120b;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.co{position:absolute;font:600 11px Inter,sans-serif;opacity:.7;color:#3b2416}.co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
+.coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tag{font-size:13px;font-weight:600;color:var(--acc)}
+.msg{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);min-height:52px}
+.msg.ok{border-color:var(--ok);color:var(--ok)}.msg.bad{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.plist{margin-top:18px;display:grid;gap:6px}
+.pitem{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.pitem[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.pitem small{color:var(--mute);white-space:nowrap}.pitem .s{color:var(--ok);font-weight:600}
+@media(max-width:760px){.train{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}}
+</style>
+<section class="band" id="puzzles">
+  <div class="wrap train">
+    <div>
+      <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
+      <p class="muted" style="font-size:14px;margin:10px 0 0">White to move in every puzzle. Tap a piece, then tap where it should go.</p>
+    </div>
+    <div class="coach">
+      <div class="tag" id="ptag"></div>
+      <h2 id="ptitle" style="margin:6px 0 8px"></h2>
+      <div id="pgoal"></div>
+      <div class="msg" id="pmsg" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" id="bhint">Hint</button>
+        <button class="btn" id="bsol">Show solution</button>
+        <button class="btn" id="breset">Try again</button>
+        <button class="btn pri" id="bnext">Next puzzle</button>
+      </div>
+      <div class="row" style="margin-top:16px;align-items:center">
+        <label class="muted" style="font-size:14px">Show <select id="pfilter" class="btn" style="font-weight:500"><option value="mine">My level</option><option value="all">All puzzles</option></select></label>
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.task input{width:24px;height:24px;accent-color:var(--acc)}
+.task .min{font:800 18px Archivo,sans-serif;white-space:nowrap}
+.task span small{display:block;color:var(--mute);font-size:14px}
+.wk li{padding:8px 0;border-bottom:1px solid var(--line)}.wk{list-style:none;padding:0;margin:0}
+.wk b{display:inline-block;min-width:92px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="today">
+  <div class="wrap two">
+    <div>
+      <h2>Today's training</h2>
+      <p class="muted" id="tsub" style="margin-top:-6px"></p>
+      <div id="tasks"></div>
+    </div>
+    <div>
+      <h2>The weekly rhythm</h2>
+      <ul class="wk">
+        <li><b>Mon–Fri</b> Daily training (left), done at the same time each day, before screens.</li>
+        <li><b>Wednesday</b> Brothers' match: slow games against each other, then go over them together.</li>
+        <li><b>Saturday</b> Family tournament: round robin, 15 minutes each plus 10 seconds a move. A small prize for best effort, not just the winner.</li>
+        <li><b>Sunday</b> Rest, or watch one famous game together.</li>
+        <li><b>Monthly</b> A real rated tournament or club night (see the parent guide).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 18px;max-width:520px}.bar i{display:block;height:100%;background:var(--acc)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.week{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.week.done{border-color:var(--ok)}
+.week .n{font-size:13px;font-weight:600;color:var(--mute)}
+.week p{margin:0;font-size:15px}
+.week label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:auto;font-weight:600;font-size:15px;cursor:pointer}
+.week input{width:22px;height:22px;accent-color:var(--ok)}
+</style>
+<section class="band" id="course">
+  <div class="wrap">
+    <h2>The 12-week course</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="cprog" class="muted"></div>
+    <div class="bar"><i id="cbar"></i></div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+</section>
+
+<style>
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ms div{border-top:4px solid var(--wal);padding-top:12px}
+.ms ul{padding-left:18px;margin:8px 0 0}.ms li{margin:4px 0}
+@media(max-width:760px){.ms{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="milestones">
+  <div class="wrap">
+    <h2>Milestones to earn the next level</h2>
+    <div class="ms">
+      <div><h3>Pawn → Knight</h3><ul><li>Moves every piece correctly, including castling, en passant and promotion</li><li>Checkmates with king + queen and with two rooks, alone</li><li>Does a blunder check before every move</li><li>Finishes the Lichess "Learn" basics</li></ul></div>
+      <div><h3>Knight → Queen</h3><ul><li>Spots forks, pins and skewers in under a minute</li><li>Has a set opening as White and a reply to 1.e4 and 1.d4</li><li>Wins king + pawn vs king using the opposition</li><li>Has played a first rated tournament</li></ul></div>
+      <div><h3>Queen: keep climbing</h3><ul><li>Writes down every tournament game and annotates it before using an engine</li><li>Knows the Lucena and Philidor rook endgames</li><li>Uses the clock well: no flagging in won positions</li><li>Sets a new rating goal each season with a coach</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.guide ol{padding-left:20px;margin:0}.guide li{margin-bottom:10px}
+.res a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--acc);font-weight:600;text-decoration:none}
+.res a span{display:block;color:var(--mute);font-weight:400;font-size:14px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="parents">
+  <div class="wrap guide">
+    <div>
+      <h2>Parent guide</h2>
+      <ol>
+        <li><b>Protect the love of the game.</b> Praise good thinking and effort. After a loss, ask "what did you learn?" before anything else.</li>
+        <li><b>Short and daily beats long and rare.</b> 30–60 minutes every weekday builds skill faster than a 4-hour Saturday.</li>
+        <li><b>Slow games, not just blitz.</b> Fast online games are fun as a reward, but real improvement comes from games of 15 minutes or longer.</li>
+        <li><b>Every loss gets reviewed.</b> Find the moment it went wrong, in their own words first, and only then check with the computer.</li>
+        <li><b>Get a coach once they are hooked.</b> A coach every week or two (online is fine) will speed up the two older boys a lot.</li>
+        <li><b>Play real tournaments.</b> Join US Chess and find scholastic events and a local club. Many schools also have a chess club.</li>
+        <li><b>Keep brothers kind.</b> Give the youngest a time head start (for example 15 vs 5 minutes) so games against his brothers stay fun.</li>
+      </ol>
+    </div>
+    <div class="res">
+      <h2>Free tools to use with this plan</h2>
+      <a href="https://lichess.org/learn">Lichess Learn<span>Interactive basics: the Pawn level's first weeks</span></a>
+      <a href="https://lichess.org/practice">Lichess Practice<span>Checkmate patterns, endgames, tactics drills</span></a>
+      <a href="https://lichess.org/training">Lichess Puzzles<span>Unlimited rated puzzles for the daily warm-up</span></a>
+      <a href="https://www.chesskid.com">ChessKid<span>Kid-safe lessons and games, good for the youngest</span></a>
+      <a href="https://uschess.org">US Chess<span>Membership, ratings and tournaments near you</span></a>
+    </div>
+  </div>
+</section>
+<footer>Progress is saved in this browser on this device only. Each boy can train on the same device by tapping his name.</footer>
+
+<script>
+{
+const LV={pawn:'Pawn',knight:'Knight',queen:'Queen'};
+const PZ=[
+{lv:'pawn',t:'Back-rank mate',g:'The black king is trapped behind his own pawns. Find checkmate in one move.',fen:'6k1/5ppp/8/8/8/8/5PPP/R5K1',L:[['a1a8']],x:'Ra8 is checkmate. The pawns on f7, g7 and h7 box in their own king. Always give your king an escape square!'},
+{lv:'pawn',t:'King and queen mate',g:'Your king and queen work together. Checkmate in one.',fen:'7k/8/6K1/8/8/8/1Q6/8',L:[['b2b8'],['b2g7']],x:'Qb8 and Qg7 both mate. The king covers g7 and h7, and the queen does the rest.'},
+{lv:'pawn',t:"Scholar's mate",g:'Black made a big mistake. Find checkmate in one.',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR',L:[['h5f7']],x:'Qxf7 is mate, protected by the bishop on c4. The f7 pawn is the weakest square at the start, so learn to defend it too.'},
+{lv:'pawn',t:'Pawn fork',g:'A little pawn can attack two big pieces at once. Win a rook.',fen:'6k1/5ppp/2r1r3/8/3P4/8/5PPP/6K1',L:[['d4d5']],x:'d5 attacks both rooks. Black can only save one, and a pawn for a rook is a great trade.'},
+{lv:'knight',t:'Knight fork',g:'Attack the king and the rook at the same time.',fen:'r3k3/8/8/1N6/8/8/8/6K1',L:[['b5c7']],x:'Nc7+ is a fork: check the king, and next move take the rook on a8.'},
+{lv:'knight',t:'Skewer',g:'Check the king so that the queen behind it is lost.',fen:'8/8/8/3k3q/8/8/8/R5K1',L:[['a1a5']],x:'Ra5+ is a skewer. The king must step off the rank, and then Rxh5 wins the queen.'},
+{lv:'knight',t:'Discovered check',g:'Move one piece to uncover a check from another. Win the queen.',fen:'7k/5p1p/2q5/8/3N4/8/1B6/4K3',L:[['d4c6']],x:'Nxc6 takes the queen and the bishop on b2 gives check at the same time. Black has no time to take back.'},
+{lv:'knight',t:'Smothered mate',g:"The king is smothered by his own pieces. Mate in one.",fen:'6rk/6pp/8/6N1/8/8/8/6K1',L:[['g5f7']],x:'Nf7 is mate. Only a knight can check over the wall of pieces.'},
+{lv:'queen',t:'Arabian mate',g:'Rook and knight team up. Mate in one.',fen:'r6k/pp6/5N2/8/8/8/8/6KR',L:[['h1h7']],x:'Rh7 is mate: the knight protects the rook and covers g8, the rook covers g7.'},
+{lv:'queen',t:'Back rank, mate in two',g:'Remove the only defender of the back rank. Mate in two.',fen:'3r2k1/5ppp/8/1Q6/7q/8/5PPP/4R1K1',L:[['e1e8','d8e8','b5e8'],['b5e8','d8e8','e1e8']],x:'Give up a piece with check on e8; after Rxe8 the other piece takes back with mate. The rook on d8 cannot guard twice.'},
+{lv:'queen',t:"Philidor's legacy",g:'Sacrifice the queen, then mate with the knight. Mate in two.',fen:'5r1k/6pp/7N/3Q4/8/8/6PP/6K1',L:[['d5g8','f8g8','h6f7']],x:'Qg8+! The king cannot take because of the knight, so Rxg8 is forced, and Nf7 is smothered mate.'}
+];
+const CU={
+pawn:[['Meet the pieces','How every piece moves and captures. Use Lichess Learn "Chess pieces".'],['Check, checkmate, stalemate','The difference between them, and why stalemate is a draw.'],['Special moves','Castling, en passant and promotion. Set them up on a real board.'],['Piece values','Pawn 1, knight 3, bishop 3, rook 5, queen 9. Only trade when you get equal or more.'],['Opening principles','Control the center, develop knights and bishops, castle early.'],['Basic checkmates','King + queen vs king, and the two-rook "ladder" mate. Practice until easy.'],['The blunder check','Before each move: what does his last move threaten? Is my piece safe where it lands?'],['Forks','Knight and pawn forks. 10 fork puzzles a day this week.'],['Pins and skewers','Use bishops, rooks and queens to pin and skewer.'],['King and pawn endings','The "square of the pawn" and how to push a pawn to promote.'],['King + rook mate','The box method: shrink the king\'s box until mate.'],['Mini tournament','Play the family round robin and review every game with Dad.']],
+knight:[['Tactics refresh','Forks, pins, skewers: 15 puzzles a day, speed and accuracy.'],['Discovered attacks','Discovered checks and double checks, the strongest tactics.'],['Mating patterns','Back rank, smothered, Arabian and Anastasia mates (Lichess Practice).'],['White repertoire','Pick one opening as White (Italian Game or London System) and learn its ideas, not long lines.'],['Black repertoire','One answer to 1.e4 (1...e5) and one to 1.d4 (1...d5). Play them every game this week.'],['Remove the defender','Deflection, decoy and capturing the guard.'],['Opposition','King + pawn vs king: opposition and key squares, played out on a board.'],['Middlegame plans','Outposts for knights, open files for rooks, weak squares.'],['Rook endings','Rook behind passed pawns, cutting off the king, intro to Lucena.'],['Calculation','Checks, captures, threats, then see 3 moves ahead without moving pieces.'],['Learn from masters','Replay Morphy\'s "Opera Game" and explain each move out loud.'],['Tournament prep','Practice writing moves down, use the clock, then play a rated event.']],
+queen:[['Calculation drills','Candidate moves, then calculate each before choosing. Hard puzzles slowly, no hints.'],['Repertoire file','Write down your openings with the main ideas and your own past games in them.'],['Pawn structures','Isolated queen pawn, hanging pawns, Carlsbad: the plans that go with each.'],['Prophylaxis','Before every move ask: what does my opponent want to do?'],['Lucena and Philidor','The two rook endgame positions every player must know cold.'],['Attacking the king','Greek gift sacrifice, pawn storms, opposite-side castling.'],['Defence','How to defend worse positions and look for counterplay instead of giving up.'],['Minor piece endings','Good vs bad bishop, knight vs bishop, outside passed pawn.'],['Time management','Use time on critical moves, play fast in simple ones. Never flag a won game.'],['Classic games','Study 5 Capablanca games: simple, clean, endgame-focused chess.'],['Annotate yourself','Write notes on 3 of your own games before turning on the engine.'],['Tournament and goal','Play a rated tournament, then set the next rating goal with a coach.']]
+};
+const DAY={
+pawn:[[10,'Puzzle warm-up','5–10 easy puzzles here or on ChessKid'],[10,'Lesson','This week\'s topic from the course below'],[10,'Play one game','Against Dad, a brother or a gentle bot'],[5,'Talk it over','Tell someone your best move today']],
+knight:[[15,'Tactics','15 puzzles, no guessing: be sure before you move'],[15,'Study','This week\'s topic from the course'],[20,'Slow game','One 15+10 game online or against a brother'],[10,'Review','Find your worst move and write the better one']],
+queen:[[20,'Calculation','5 hard puzzles, solved fully in your head first'],[20,'Study','This week\'s topic: openings, endgames or a master game'],[30,'Serious game','One game of 30 minutes or more'],[15,'Annotate','Write notes on the game, then check with the engine']]
+};
+const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const KEY='hca1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.players)S={players:[{n:'Age 14',l:'queen'},{n:'Age 12',l:'knight'},{n:'Age 8',l:'pawn'}],a:0,pr:[{},{},{}],f:'mine'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=()=>S.players[S.a];
+const PR=()=>{const p=S.pr[S.a]||(S.pr[S.a]={});p.w=p.w||{};p.s=p.s||{};p.d=p.d||{};return p};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const $=id=>document.getElementById(id);
+
+function renderHeader(){
+  $('chips').innerHTML=S.players.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===S.a}">${esc(p.n)}</button>`).join('');
+  if(document.activeElement!==$('pname'))$('pname').value=P().n;$('plvl').value=P().l;
+  const pr=PR(),solved=Object.keys(pr.s).length,weeks=Object.keys(pr.w).length;
+  let streak=0;const d=new Date();if(!dayDone(pr,ds(d)))d.setDate(d.getDate()-1);
+  while(dayDone(pr,ds(d))){streak++;d.setDate(d.getDate()-1)}
+  $('stats').innerHTML=`<span><b>${streak}</b>day streak</span><span><b>${solved}/${PZ.length}</b>puzzles solved</span><span><b>${weeks}/12</b>weeks complete</span>`;
+}
+function dayDone(pr,k){const t=pr.d[k];return t&&Object.values(t).some(Boolean)}
+
+/* ---------- puzzles ---------- */
+let cur=0,bd,cand,ply,sel=null,done=false,last=[],hintSq=null,timer;
+const list=()=>PZ.map((p,i)=>i).filter(i=>S.f==='all'||PZ[i].lv===P().l);
+function parse(f){return f.split('/').map(r=>{const a=[];for(const c of r){if(/\d/.test(c))for(let k=0;k<+c;k++)a.push('');else a.push(c)}return a})}
+const rc=s=>[8-+s[1],s.charCodeAt(0)-97];
+function load(i){clearTimeout(timer);cur=i;const p=PZ[i];bd=parse(p.fen);cand=p.L.slice();ply=0;sel=null;done=false;last=[];hintSq=null;
+  $('ptag').textContent=LV[p.lv]+' level · puzzle '+(i+1)+' of '+PZ.length;$('ptitle').textContent=p.t;$('pgoal').textContent=p.g;
+  msg(PR().s[i]?'You have solved this one before. Can you do it again?':'Your move. Look for checks, captures and threats first.');draw();drawList()}
+function msg(t,c){const m=$('pmsg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
+function draw(){let h='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=String.fromCharCode(97+c)+(8-r),pc=bd[r][c];
+  const cls=['sq',(r+c)%2?'d':'l'];if(sq===sel)cls.push('sel');if(sq===hintSq)cls.push('hint');if(last.includes(sq))cls.push('last');
+  const g=pc?`<span class="${pc===pc.toUpperCase()?'pw':'pb'}">${G[pc.toLowerCase()]}︎</span>`:'';
+  const co=(r===7?`<span class="co f">${sq[0]}</span>`:'')+(c===0?`<span class="co r">${8-r}</span>`:'');
+  h+=`<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${pc?' '+(pc===pc.toUpperCase()?'white ':'black ')+({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'})[pc.toLowerCase()]:''}">${g}${co}</button>`}
+  $('board').innerHTML=h}
+function apply(m){const[a,b]=[rc(m.slice(0,2)),rc(m.slice(2,4))];let pc=bd[a[0]][a[1]];if(pc==='P'&&b[0]===0)pc='Q';if(pc==='p'&&b[0]===7)pc='q';bd[b[0]][b[1]]=pc;bd[a[0]][a[1]]='';last=[m.slice(0,2),m.slice(2,4)]}
+function tap(sq){if(done)return;const[r,c]=rc(sq),pc=bd[r][c];
+  if(sel&&sel!==sq){const mv=sel+sq,ok=cand.filter(l=>l[ply]===mv);
+    if(!ok.length){if(pc&&pc===pc.toUpperCase()){sel=sq;draw();return}
+      sel=null;hintSq=null;draw();const el=document.querySelector(`[data-sq="${sq}"]`);if(el)el.classList.add('bad');msg('Not the best move. Try again: which move forces your opponent?','bad');return}
+    cand=ok;apply(mv);ply++;sel=null;hintSq=null;
+    if(ply>=cand[0].length)return win();
+    draw();msg('Good move! Now watch black reply…');
+    timer=setTimeout(()=>{const rep=cand[0][ply];apply(rep);ply++;draw();msg('Black played '+rep.slice(0,2)+'→'+rep.slice(2)+'. Finish it!')},650);return}
+  if(pc&&pc===pc.toUpperCase()){sel=sel===sq?null:sq;draw()}}
+function win(){done=true;draw();const pr=PR();pr.s[cur]=1;save();msg('Solved! '+PZ[cur].x,'ok');renderHeader();drawList()}
+function drawList(){const pr=PR();$('plist').innerHTML=list().map(i=>`<button class="pitem" data-p="${i}" aria-current="${i===cur}"><span>${esc(PZ[i].t)}</span>${pr.s[i]?'<small class="s">Solved</small>':`<small>${LV[PZ[i].lv]}</small>`}</button>`).join('')}
+function nextIdx(){const l=list();if(!l.length)return 0;const pr=PR();const un=l.filter(i=>!pr.s[i]);const pool=un.length?un:l;const after=pool.find(i=>i>cur);return after!==undefined?after:pool[0]}
+
+/* ---------- today + course ---------- */
+let tab=null;
+function renderToday(){const lv=P().l,k=today(),pr=PR(),t=pr.d[k]||{};const tot=DAY[lv].reduce((a,x)=>a+x[0],0);
+  $('tsub').textContent=P().n+' · '+LV[lv]+' level · about '+tot+' minutes';
+  $('tasks').innerHTML=DAY[lv].map((x,i)=>`<label class="task"><input type="checkbox" data-t="${i}" ${t[i]?'checked':''}><span>${x[1]}<small>${x[2]}</small></span><span class="min">${x[0]} min</span></label>`).join('')}
+function renderCourse(){const lv=tab||P().l,pr=PR();
+  $('tabs').innerHTML=Object.keys(LV).map(k=>`<button class="btn" role="tab" data-tab="${k}" aria-selected="${k===lv}">${LV[k]} level</button>`).join('');
+  const n=CU[lv].filter((w,i)=>pr.w[lv+i]).length;
+  $('cprog').textContent=P().n+' has completed '+n+' of 12 weeks at '+LV[lv]+' level.';$('cbar').style.width=(n/12*100)+'%';
+  $('weeks').innerHTML=CU[lv].map((w,i)=>`<div class="week${pr.w[lv+i]?' done':''}"><span class="n">Week ${i+1}</span><h3>${w[0]}</h3><p>${w[1]}</p><label><input type="checkbox" data-w="${lv+i}" ${pr.w[lv+i]?'checked':''}> Week complete</label></div>`).join('')}
+function all(){renderHeader();renderToday();renderCourse();const l=list();if(!l.includes(cur))load(l.length?l[0]:0);else drawList()}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;S.a=+b.dataset.i;tab=null;save();all();load(nextIdx())});
+$('pname').addEventListener('input',e=>{P().n=e.target.value.trim()||'Player';save();renderHeader();renderToday();renderCourse()});
+$('plvl').addEventListener('change',e=>{P().l=e.target.value;tab=null;save();all();load(nextIdx())});
+$('board').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b)tap(b.dataset.sq)});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)load(+b.dataset.p)});
+$('pfilter').addEventListener('change',e=>{S.f=e.target.value;save();drawList()});
+$('bhint').addEventListener('click',()=>{if(done)return;hintSq=cand[0][ply].slice(0,2);draw();msg('Hint: the piece to move is glowing. Where can it give check or attack two things?')});
+$('bsol').addEventListener('click',()=>{if(done)return;clearTimeout(timer);done=true;const l=cand[0];let k=ply;const step=()=>{if(k>=l.length){msg('Solution: '+PZ[cur].x+' Press "Try again" to play it yourself.');return}apply(l[k++]);draw();timer=setTimeout(step,700)};step()});
+$('breset').addEventListener('click',()=>load(cur));
+$('bnext').addEventListener('click',()=>load(nextIdx()));
+$('tasks').addEventListener('change',e=>{const i=e.target.dataset.t;if(i===undefined)return;const pr=PR(),k=today();pr.d[k]=pr.d[k]||{};pr.d[k][i]=e.target.checked;save();renderHeader()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderCourse()}});
+$('weeks').addEventListener('change',e=>{const w=e.target.dataset.w;if(!w)return;const pr=PR();if(e.target.checked)pr.w[w]=1;else delete pr.w[w];save();renderCourse();renderHeader()});
+
+$('pfilter').value=S.f||'mine';
+renderHeader();renderToday();renderCourse();
+const l0=list();load(l0.find(i=>!PR().s[i])??(l0[0]||0));
+}
+</script>
+</body>
+</html>
